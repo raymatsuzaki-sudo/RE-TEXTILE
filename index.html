@@ -1,0 +1,468 @@
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RE:TEXTILE | 廃番から、新しい用途へ。</title>
+<meta name="description" content="サンゲツの廃番生地に、新しい用途と価値を。RE:TEXTILEはクリエイターとともに素材の可能性を探るプロジェクトです。">
+<style>
+:root{
+  --ink:#171717;
+  --muted:#666;
+  --paper:#f7f3ec;
+  --card:#fff;
+  --line:rgba(23,23,23,.13);
+  --accent:#b66cff;
+  --accent2:#54d7c5;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  background:var(--paper);
+  font-family:Inter,"Helvetica Neue","Noto Sans JP",Arial,sans-serif;
+  line-height:1.75;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{width:min(1180px,calc(100% - 40px));margin:auto}
+
+/* Header */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:20;
+  background:rgba(247,243,236,.82);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  height:72px;display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-size:22px;font-weight:900;letter-spacing:.08em}
+.navlinks{display:flex;gap:28px;font-size:13px;font-weight:700}
+.navlinks a{opacity:.7;transition:.2s}
+.navlinks a:hover{opacity:1}
+
+/* Hero */
+.hero{
+  min-height:92vh;
+  padding:150px 0 80px;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 15% 20%,rgba(255,255,255,.95),transparent 28%),
+    radial-gradient(circle at 85% 20%,rgba(84,215,197,.30),transparent 30%),
+    radial-gradient(circle at 70% 85%,rgba(182,108,255,.28),transparent 34%),
+    linear-gradient(135deg,#f7f3ec 0%,#efe9ff 46%,#e5fbf7 100%);
+}
+.hero:after{
+  content:"";
+  position:absolute;width:520px;height:520px;border-radius:50%;
+  right:-180px;bottom:-240px;
+  background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(182,108,255,.22));
+  filter:blur(4px);
+}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.hero h1{
+  font-size:clamp(56px,10vw,132px);
+  line-height:.88;margin:24px 0 34px;letter-spacing:-.07em;
+}
+.gradient-text{
+  background:linear-gradient(90deg,#171717,#7b3ff2,#18a997);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-copy{max-width:650px;font-size:19px;color:#444}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:50px;padding:0 22px;border:1px solid var(--ink);
+  font-weight:800;font-size:14px;transition:.2s;
+}
+.btn.dark{background:var(--ink);color:#fff}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.scroll-note{margin-top:70px;font-size:12px;letter-spacing:.12em;font-weight:800}
+
+/* Sections */
+section{padding:105px 0}
+.section-head{display:flex;justify-content:space-between;gap:40px;align-items:end;margin-bottom:45px}
+.kicker{font-size:12px;font-weight:900;letter-spacing:.18em}
+h2{font-size:clamp(38px,6vw,72px);line-height:1;margin:8px 0 0;letter-spacing:-.05em}
+.lead{max-width:560px;color:var(--muted);font-size:16px}
+
+/* Concept */
+.concept-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:70px}
+.statement{font-size:clamp(24px,3vw,38px);font-weight:800;line-height:1.35}
+.steps{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.step{background:var(--paper);padding:27px;display:grid;grid-template-columns:55px 1fr;gap:18px}
+.num{font-size:12px;font-weight:900}
+.step h3{margin:0;font-size:19px}
+.step p{margin:7px 0 0;color:var(--muted);font-size:14px}
+
+/* Gallery */
+.gallery{
+  display:grid;grid-template-columns:repeat(12,1fr);gap:18px;
+}
+.item{
+  min-height:420px;position:relative;overflow:hidden;background:#ddd;
+  border-radius:2px;
+}
+.item:nth-child(1){grid-column:span 7}
+.item:nth-child(2){grid-column:span 5}
+.item:nth-child(3){grid-column:span 5}
+.item:nth-child(4){grid-column:span 7}
+.visual{
+  width:100%;height:100%;min-height:420px;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.visual:before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.7),transparent 30%),
+             linear-gradient(135deg,#d8c8a9,#817567);
+}
+.visual.bag:before{background:linear-gradient(135deg,#d7d2c8,#8d806f)}
+.visual.camp:before{background:linear-gradient(135deg,#b7dfd0,#536c62)}
+.visual.home:before{background:linear-gradient(135deg,#ead8c8,#8e6c60)}
+.product-shape{
+  width:52%;height:56%;position:relative;z-index:1;
+  background:rgba(255,255,255,.78);
+  box-shadow:0 28px 45px rgba(0,0,0,.18);
+}
+.shirt{border-radius:20px 20px 8px 8px;clip-path:polygon(20% 0,38% 0,50% 10%,62% 0,80% 0,100% 30%,82% 46%,78% 100%,22% 100%,18% 46%,0 30%)}
+.bag{border-radius:4px}
+.bag:after{content:"";position:absolute;left:25%;right:25%;top:-22%;height:35%;border:12px solid rgba(255,255,255,.78);border-bottom:0;border-radius:40px 40px 0 0}
+.camp{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.home{border-radius:10px}
+.caption{
+  position:absolute;left:22px;right:22px;bottom:18px;z-index:3;
+  color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.45)
+}
+.caption strong{font-size:23px;display:block}
+.caption span{font-size:12px;opacity:.9}
+
+/* Material */
+.material{
+  background:#181818;color:#fff;position:relative;overflow:hidden;
+}
+.material:before{
+  content:"";position:absolute;inset:-30%;
+  background:
+    radial-gradient(circle at 30% 40%,rgba(182,108,255,.42),transparent 25%),
+    radial-gradient(circle at 70% 70%,rgba(84,215,197,.28),transparent 24%);
+  filter:blur(50px);
+}
+.material .container{position:relative}
+.material .lead{color:#bbb}
+.material-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:60px}
+.material-card{
+  padding:32px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.06);backdrop-filter:blur(8px);
+}
+.material-card h3{font-size:25px;margin-top:0}
+.tags{display:flex;flex-wrap:wrap;gap:9px}
+.tag{border:1px solid rgba(255,255,255,.25);padding:7px 11px;font-size:12px}
+
+/* Flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.flow-card{padding:28px;border-top:2px solid var(--ink);background:#fff}
+.flow-card .big{font-size:34px;font-weight:900}
+.flow-card h3{margin:12px 0 4px}
+.flow-card p{font-size:13px;color:var(--muted);margin:0}
+
+/* Recruitment */
+.recruit{
+  background:linear-gradient(135deg,#fff 0%,#f0e8ff 48%,#dff9f4 100%);
+}
+.form{
+  display:grid;grid-template-columns:1fr 1fr;gap:18px;
+  padding:30px;background:rgba(255,255,255,.75);
+  border:1px solid var(--line);backdrop-filter:blur(12px);
+}
+.field.full{grid-column:1/-1}
+label{display:block;font-size:12px;font-weight:900;margin-bottom:7px}
+input,textarea,select{
+  width:100%;border:1px solid #d8d4cc;background:#fff;
+  padding:14px;font:inherit;outline:none;
+}
+textarea{min-height:150px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:#171717}
+.submit{grid-column:1/-1}
+
+/* Bottom visual */
+.final{
+  padding:0;min-height:70vh;position:relative;overflow:hidden;
+  display:flex;align-items:end;
+  background:
+    linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.72) 100%),
+    radial-gradient(circle at 25% 30%,#c7b5ff,transparent 28%),
+    radial-gradient(circle at 75% 25%,#75ddd0,transparent 28%),
+    linear-gradient(135deg,#4a4157,#7e725f);
+}
+.final-content{position:relative;color:#fff;padding:70px 0 80px;max-width:800px}
+.final h2{font-size:clamp(48px,8vw,100px)}
+.final p{font-size:18px;color:#ddd;max-width:650px}
+footer{padding:30px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* Responsive */
+@media(max-width:800px){
+  .navlinks{display:none}
+  .hero{padding-top:125px}
+  .concept-grid,.material-grid{grid-template-columns:1fr;gap:35px}
+  .section-head{display:block}
+  .gallery{display:grid;grid-template-columns:1fr}
+  .item,.item:nth-child(n){grid-column:auto;min-height:360px}
+  .visual{min-height:360px}
+  .flow{grid-template-columns:1fr 1fr}
+  .form{grid-template-columns:1fr}
+  .field.full,.submit{grid-column:auto}
+}
+@media(max-width:500px){
+  .container{width:min(100% - 28px,1180px)}
+  section{padding:75px 0}
+  .flow{grid-template-columns:1fr}
+  .hero h1{font-size:58px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#top">RE:TEXTILE</a>
+    <nav class="navlinks">
+      <a href="#concept">CONCEPT</a>
+      <a href="#ideas">IDEAS</a>
+      <a href="#material">MATERIAL</a>
+      <a href="#flow">FLOW</a>
+      <a href="#join">JOIN</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">SANGESTU × CREATOR PROJECT</div>
+    <h1>RE:<br><span class="gradient-text">TEXTILE</span></h1>
+    <p class="hero-copy">
+      廃番になった生地を「終わった素材」にしない。<br>
+      服、バッグ、キャンプ用品、インテリア小物など、
+      新しいアイデアと組み合わせて、次の用途へ。
+    </p>
+    <div class="hero-actions">
+      <a class="btn dark" href="#ideas">新しい用途を見る →</a>
+      <a class="btn" href="#join">CREATORになる →</a>
+    </div>
+    <div class="scroll-note">SCROLL TO RE:DESIGN ↓</div>
+  </div>
+</section>
+
+<section id="concept">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="kicker">01 / CONCEPT</div>
+        <h2>廃番から、<br>次の価値へ。</h2>
+      </div>
+      <p class="lead">
+        RE:TEXTILEは、サンゲツの廃番生地に新しい用途を見つけ、
+        クリエイターと一緒に「使い方そのもの」をデザインするプロジェクトです。
+      </p>
+    </div>
+
+    <div class="concept-grid">
+      <div class="statement">
+        なくなったのは<br>
+        「商品」としての役割。<br>
+        <span class="gradient-text">素材の可能性まで<br>なくなったわけじゃない。</span>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">01</div>
+          <div><h3>廃番生地を見つける</h3><p>倉庫などに残る素材を、新しい視点で見直します。</p></div>
+        </div>
+        <div class="step">
+          <div class="num">02</div>
+          <div><h3>用途を考える</h3><p>ファッションだけでなく、アウトドアや生活用品まで発想を広げます。</p></div>
+        </div>
+        <div class="step">
+          <div class="num">03</div>
+          <div><h3>つくって試す</h3><p>クリエイターのアイデアを試作品にして、素材の可能性を確かめます。</p></div>
+        </div>
+        <div class="step">
+          <div class="num">04</div>
+          <div><h3>次の使い道へ</h3><p>生地の特徴を活かした新しい製品・企画につなげます。</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ideas">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="kicker">02 / NEW USES</div>
+        <h2>何になる？</h2>
+      </div>
+      <p class="lead">「布だから服」だけではありません。素材の質感・強さ・柄から、用途を逆算します。</p>
+    </div>
+
+    <div class="gallery">
+      <article class="item">
+        <div class="visual">
+          <div class="product-shape shirt"></div>
+          <div class="caption"><strong>WEAR</strong><span>シャツ / スカート / アクセサリー</span></div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="visual bag">
+          <div class="product-shape bag"></div>
+          <div class="caption"><strong>BAG</strong><span>トート / ポーチ / ケース</span></div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="visual camp">
+          <div class="product-shape camp"></div>
+          <div class="caption"><strong>OUTDOOR</strong><span>キャンプ用品 / ギア収納 / タープ系アイデア</span></div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="visual home">
+          <div class="product-shape home"></div>
+          <div class="caption"><strong>LIFESTYLE</strong><span>クッション / 小物 / インテリアアイテム</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="material" class="material">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="kicker">03 / MATERIAL</div>
+        <h2>素材から、<br>アイデアを決める。</h2>
+      </div>
+      <p class="lead">
+        すべての生地が同じ用途に向くわけではありません。
+        厚み・表面・柄・耐久性などを確認し、用途に合う素材を選びます。
+      </p>
+    </div>
+    <div class="material-grid">
+      <div class="material-card">
+        <h3>CHECK THE FABRIC</h3>
+        <p>クリエイターは、生地を見て「何を作れるか」を考えます。</p>
+        <div class="tags">
+          <span class="tag">TEXTURE</span>
+          <span class="tag">PATTERN</span>
+          <span class="tag">THICKNESS</span>
+          <span class="tag">DURABILITY</span>
+          <span class="tag">FLEXIBILITY</span>
+          <span class="tag">USE CASE</span>
+        </div>
+      </div>
+      <div class="material-card">
+        <h3>IMPORTANT</h3>
+        <p>
+          衣料・アウトドアなどに使う場合は、素材の仕様や安全性、
+          耐久性などを用途ごとに確認したうえで試作します。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="flow">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="kicker">04 / PROJECT FLOW</div>
+        <h2>IDEA → PROTOTYPE</h2>
+      </div>
+      <p class="lead">アイデアだけで終わらせず、実際につくって確かめる。</p>
+    </div>
+    <div class="flow">
+      <div class="flow-card"><div class="big">01</div><h3>DISCOVER</h3><p>廃番生地を知る</p></div>
+      <div class="flow-card"><div class="big">02</div><h3>IDEATE</h3><p>新しい用途を考える</p></div>
+      <div class="flow-card"><div class="big">03</div><h3>MAKE</h3><p>試作品をつくる</p></div>
+      <div class="flow-card"><div class="big">04</div><h3>SHARE</h3><p>次の使い道を広げる</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="join" class="recruit">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="kicker">05 / CREATOR RECRUITMENT</div>
+        <h2>あなたなら、<br>何をつくる？</h2>
+      </div>
+      <p class="lead">
+        デザイナー、服飾学生、ハンドメイド作家、アウトドア好きなど、
+        「この生地で何か作ってみたい」という人を募集します。
+      </p>
+    </div>
+
+    <form class="form" onsubmit="event.preventDefault(); alert('応募内容を受け付けるデモです。実際の送信にはフォームサービスとの接続が必要です。');">
+      <div>
+        <label for="name">お名前</label>
+        <input id="name" type="text" placeholder="山田 太郎">
+      </div>
+      <div>
+        <label for="role">得意なこと・職種</label>
+        <input id="role" type="text" placeholder="デザイナー / 服飾学生 / ハンドメイド作家など">
+      </div>
+      <div class="field full">
+        <label for="idea">作りたいもの・アイデア</label>
+        <textarea id="idea" placeholder="どんなアイテムを作ってみたいですか？"></textarea>
+      </div>
+      <div>
+        <label for="category">興味のある用途</label>
+        <select id="category">
+          <option>ファッション</option>
+          <option>バッグ・小物</option>
+          <option>キャンプ・アウトドア</option>
+          <option>インテリア・生活用品</option>
+          <option>その他</option>
+        </select>
+      </div>
+      <div class="submit">
+        <button class="btn dark" type="submit">応募内容を送信 →</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="final">
+  <div class="container final-content">
+    <div class="kicker">RE:TEXTILE</div>
+    <h2>THE NEXT<br>USE IS YOURS.</h2>
+    <p>
+      廃番は、終わりではない。<br>
+      素材をもう一度見つめれば、まだ知らない使い道がある。
+    </p>
+    <a class="btn" href="#join" style="background:#fff;color:#171717;border-color:#fff">IDEAを送る →</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-row">
+    <div><strong>RE:TEXTILE</strong> — 廃番から、新しい用途へ。</div>
+    <div>Concept Project / Sangetsu material reuse</div>
+  </div>
+</footer>
+
+</body>
+</html>
+'''
+
+path = Path("/mnt/data/retextile_index.html")
+path.write_text(html, encoding="utf-8")
+print(f"作成しました: {path}")
